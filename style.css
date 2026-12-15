@@ -1,0 +1,107 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #172b45;
+  background: #f3f6fa;
+  font-synthesis: none;
+}
+body { margin: 0; min-width: 320px; }
+button, input, select { font: inherit; }
+.app {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 15px max(30px, env(safe-area-inset-bottom));
+}
+.top { padding: 8px 2px 16px; }
+.brand-row { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 52px; height: 52px; border-radius: 15px;
+  display: grid; place-items: center; color: white;
+  background: #174a83; font-weight: 900; letter-spacing: -1px;
+}
+.eyebrow { margin: 0 0 3px; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; color: #e05a42; }
+h1 { margin: 0; font-size: clamp(21px, 5vw, 27px); line-height: 1.15; }
+.intro, .helper { color: #66758a; font-size: 14px; line-height: 1.5; }
+.intro { margin: 13px 0 0; }
+.panel {
+  background: #fff; border: 1px solid #e5eaf0; border-radius: 18px;
+  padding: 16px; margin: 13px 0; box-shadow: 0 5px 18px rgba(22, 43, 69, .045);
+}
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+h2 { font-size: 17px; margin: 0; }
+.live-pill, .demo-pill {
+  border-radius: 99px; padding: 6px 9px; background: #eff6ff; color: #245a93;
+  font-size: 10px; font-weight: 800; white-space: nowrap;
+}
+.live-pill i { display: inline-block; width: 6px; height: 6px; background: #12b76a; border-radius: 50%; margin-right: 4px; }
+.camera-frame {
+  position: relative; overflow: hidden; display: grid; place-items: center;
+  min-height: 230px; background: #101d2e; border-radius: 13px;
+}
+video { display: none; width: 100%; max-height: 390px; object-fit: cover; }
+.camera-placeholder { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px; text-align: center; color: #e4ebf4; }
+.camera-placeholder span { color: #aab8ca; font-size: 12px; line-height: 1.4; }
+.camera-icon { font-size: 32px; }
+label { display: block; margin: 14px 0 7px; color: #47576c; font-size: 12px; font-weight: 800; }
+select, input {
+  width: 100%; min-height: 46px; padding: 11px 12px; border: 1px solid #d5dde7;
+  border-radius: 11px; background: #fff; color: #172b45; font-size: 15px;
+}
+.button-row { display: flex; gap: 9px; margin-top: 12px; }
+.btn {
+  min-height: 45px; border: 0; border-radius: 11px; padding: 11px 15px;
+  font-size: 14px; font-weight: 800; cursor: pointer; touch-action: manipulation;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: #175cd3; color: white; flex: 1; }
+.btn-secondary { background: #eaf2ff; color: #174a83; }
+.btn-light { background: #f0f3f7; color: #34465c; }
+.full-button { width: 100%; margin-top: 12px; }
+.status { margin: 11px 1px 0; color: #66758a; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.status.success { color: #067647; }
+.status.error { color: #b42318; }
+.patient-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.data-cell { min-width: 0; padding: 12px; border: 1px solid #e8edf3; background: #f8fafc; border-radius: 12px; }
+.data-cell span { display: block; margin-bottom: 7px; color: #718096; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .55px; }
+.data-cell strong { display: block; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.full-width { grid-column: 1 / -1; }
+.wrap-value { word-break: break-all; }
+.helper { margin: 7px 0 0; font-size: 12px; }
+.reference { padding: 12px 2px; }
+.reference h2 { margin-bottom: 5px; }
+.reference img { display: block; width: 100%; height: auto; max-height: 330px; object-fit: contain; margin-top: 12px; border-radius: 12px; border: 1px solid #e2e8f0; background: white; }
+.notice { display: block; padding: 13px; border-radius: 12px; background: #fff8e7; color: #785719; font-size: 11px; line-height: 1.55; }
+@media (min-width: 600px) {
+  .app { padding-top: 28px; }
+  .panel { padding: 20px; }
+  .camera-frame { min-height: 290px; }
+}
+
+
+/* Refined camera permission and scanning guide */
+.camera-frame { position: relative; }
+.scan-guide {
+  display: none; position: absolute; left: 8%; right: 8%; top: 36%; height: 28%;
+  border: 2px solid rgba(255,255,255,.92); border-radius: 12px;
+  box-shadow: 0 0 0 999px rgba(4,12,24,.16); pointer-events: none;
+}
+.scan-guide::before, .scan-guide::after {
+  content: ""; position: absolute; width: 22px; height: 22px; border-color: #42d6a4;
+  border-style: solid;
+}
+.scan-guide::before { left: -2px; top: -2px; border-width: 4px 0 0 4px; border-radius: 8px 0 0; }
+.scan-guide::after { right: -2px; bottom: -2px; border-width: 0 4px 4px 0; border-radius: 0 0 8px; }
+.scan-line {
+  position: absolute; left: 5%; right: 5%; top: 50%; height: 2px;
+  background: #42d6a4; box-shadow: 0 0 8px #42d6a4;
+}
+.camera-permission-row {
+  display: flex; align-items: center; gap: 8px; margin: 12px 1px 0;
+  color: #66758a; font-size: 12px; font-weight: 700;
+}
+.permission-indicator { width: 9px; height: 9px; border-radius: 50%; background: #98a2b3; flex: 0 0 auto; }
+.permission-indicator.granted { background: #12b76a; }
+.permission-indicator.denied { background: #f04438; }
+.camera-actions { margin-top: 10px; }
+.camera-actions .btn { flex: 1; padding-left: 9px; padding-right: 9px; }
+.scan-tip { margin: 8px 1px 0; color: #66758a; font-size: 11px; line-height: 1.5; }
